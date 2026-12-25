@@ -1,0 +1,26 @@
+name: LLM Eval Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      
+      - name: Install dependencies
+        run: pip install torch transformers
+
+      - name: Run full eval & regression gate
+        run: python run_eval.py --label current --baseline baseline
+
+      - name: Publish Markdown report to Job Summary
+        if: always()
+        run: cat eval_report_current.md >> $GITHUB_STEP_SUMMARY

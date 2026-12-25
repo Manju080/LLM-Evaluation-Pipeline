@@ -1,0 +1,17 @@
+# Virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Generated run outputs (keep *_baseline.json tracked for CI)
+results_*_current.json
+results_stage2.json
+eval_report.txt
+eval_report_current.md
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
